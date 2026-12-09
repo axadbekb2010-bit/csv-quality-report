@@ -29,16 +29,10 @@ Object with text (CSV string) and optional delimiter (one character, default com
 
 ```json
 {
-  "headers": [
-    "name",
-    "age"
-  ],
+  "headers": ["name", "age"],
   "rows": 3,
   "duplicateHeaders": [],
-  "emptyCells": [
-    0,
-    2
-  ],
+  "emptyCells": [0, 2],
   "issues": [
     {
       "row": 4,
@@ -54,8 +48,8 @@ Headers, row count, empty-cell counts, and row-width issues. Row numbers include
 ## Library
 
 ```js
-import { run } from './index.mjs';
-const result = await run({"text":"name,age\nAli,12\nVali,\nX"});
+import { run } from "./index.mjs";
+const result = await run({ text: "name,age\nAli,12\nVali,\nX" });
 ```
 
 The CLI accepts a UTF-8 JSON file path as its only argument, or reads JSON from standard input. It writes JSON to stdout. Invalid input produces an error on stderr and exit code 1. It does not modify input files.
